@@ -2,6 +2,7 @@ Class {
 	#name : 'Consultant',
 	#superclass : 'Object',
 	#instVars : [
+		'name',
 		'company'
 	],
 	#category : 'Refactor-Remove-Middle-Man',
@@ -9,12 +10,12 @@ Class {
 }
 
 { #category : 'instance creation' }
-Consultant class >> company: aCompany [
+Consultant class >> name: aName company: aCompany [
 
-	^ self new setCompany: aCompany
+	^ self new setName: aName company: aCompany
 ]
 
-{ #category : 'operating' }
+{ #category : 'accessing' }
 Consultant >> ceo [
 
 	^ company ceo
@@ -38,8 +39,15 @@ Consultant >> companyPhone [
 	^ company phone
 ]
 
-{ #category : 'private' }
-Consultant >> setCompany: aCompany [
+{ #category : 'accessing' }
+Consultant >> name [
 
+	^ name
+]
+
+{ #category : 'private' }
+Consultant >> setName: aName company: aCompany [
+
+	name := aName.
 	company := aCompany
 ]

@@ -6,11 +6,11 @@ Class {
 }
 
 { #category : 'tests' }
-ConsultantTest >> testCeoViaMiddleMan [
+ConsultantTest >> testCeo [
 
 	| consultant result |
 	"Arrange"
-	consultant := Consultant company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
+	consultant := Consultant name: 'Alice' company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
 
 	"Act"
 	result := consultant ceo.
@@ -20,11 +20,11 @@ ConsultantTest >> testCeoViaMiddleMan [
 ]
 
 { #category : 'tests' }
-ConsultantTest >> testCompanyNameViaMiddleMan [
+ConsultantTest >> testCompanyName [
 
 	| consultant result |
 	"Arrange"
-	consultant := Consultant company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
+	consultant := Consultant name: 'Alice' company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
 
 	"Act"
 	result := consultant companyName.
@@ -34,15 +34,29 @@ ConsultantTest >> testCompanyNameViaMiddleMan [
 ]
 
 { #category : 'tests' }
-ConsultantTest >> testCompanyPhoneViaMiddleMan [
+ConsultantTest >> testCompanyPhone [
 
 	| consultant result |
 	"Arrange"
-	consultant := Consultant company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
+	consultant := Consultant name: 'Alice' company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
 
 	"Act"
 	result := consultant companyPhone.
 
 	"Assert"
 	self assert: result equals: '555-0100'
+]
+
+{ #category : 'tests' }
+ConsultantTest >> testName [
+
+	| consultant result |
+	"Arrange"
+	consultant := Consultant name: 'Alice' company: (Company name: 'Acme' ceo: 'Tim' phone: '555-0100').
+
+	"Act"
+	result := consultant name.
+
+	"Assert"
+	self assert: result equals: 'Alice'
 ]
